@@ -36,7 +36,7 @@ pinned upstream commit on the matching native platform. Cross-packaging with
 
 The release workflow pins the shared workflow and `tooling-ref` to the same
 immutable builder commit. Pull requests and main pushes run the complete native
-matrix. A `witr-0.3.4` tag can publish only after all six native builds and the
+matrix. The `witr-0.3.4-r1` tag can publish only after all six native builds and the
 complete release index pass. It uploads a draft, downloads and verifies every
 asset, and makes the verified draft public. Publication and installed VX
 acceptance are separate gates.
