@@ -66,7 +66,7 @@
     },
     {
       "triple": "aarch64-apple-darwin", "platform": "osx", "arch": "arm_64",
-      "runner": "macos-14", "status": "supported",
+      "runner": "macos-15", "status": "supported",
       "upstream": {"url": "https://github.com/pranshuparmar/witr/releases/download/v0.3.4/witr-darwin-arm64", "sha256": "731b7ed07b07e4c413bfcfae7e4865b5020f7f2379c7f1cdea09c235c5280515"},
       "payload": {"format": "binary", "mappings": [{"source": ".", "destination": "bin/witr", "executable": true}]}
     }
