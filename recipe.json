@@ -2,6 +2,7 @@
   "schema_version": 1,
   "tool": "witr",
   "version": "0.3.4",
+  "build_revision": 1,
   "release_date": "2026-10-04",
   "upstream_manifest": "https://github.com/pranshuparmar/witr/releases/download/v0.3.4/SHA256SUMS",
   "compatibility": {"rez_next": ">=0.3.9", "vx_rez_adapter": ">=0.1.0"},
