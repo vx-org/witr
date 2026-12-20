@@ -5,11 +5,15 @@
   <img src="https://raw.githubusercontent.com/vx-org/.github/main/profile/assets/vx-symbol-light.svg" width="48" alt="VX symbol">
 </picture>
 
+[vx-org](https://github.com/vx-org) · [vx Core](https://github.com/vx-org/vx) · [vx-rez-packages](https://github.com/vx-org/vx-rez-packages) · [Releases](https://github.com/vx-org/witr/releases)
+
 Real runtime packages for [witr](https://github.com/pranshuparmar/witr), built
 from the official v0.3.4 Windows, Linux and macOS x64/arm64 release payloads.
 `recipe.json` pins all six upstream SHA-256 digests and commit
 `7e46fa68151fd7c59fb7a0cf4247a9a0ac0fbb6e`. This repository packages upstream
 releases; it does not fork or rebuild witr.
+
+## Package contract
 
 The shared [vx-rez-packages](https://github.com/vx-org/vx-rez-packages) builder
 produces a directly extractable Rez repository in each `.rez.tar.zst` asset.
@@ -24,6 +28,8 @@ and all-regular-files SHA-256 list. The Windows payload also retains its upstrea
 README. The package LICENSE was checked against the pinned upstream Git blob;
 `metadata/THIRD_PARTY_NOTICES.txt` records the source archive URL and digest.
 
+## Local build and native smoke
+
 From the shared builder checkout, with this repository at `../witr`:
 
 ```bash
@@ -33,6 +39,8 @@ vx uv run --locked python -m tools.build_bundle --definition ../witr/recipe.json
 By default the builder executes `witr --version` and checks the
 pinned upstream commit on the matching native platform. Cross-packaging with
 `--no-smoke-test` proves bundle structure and checksums only.
+
+## Release gates and platform notes
 
 The release workflow pins the shared workflow and `tooling-ref` to the same
 immutable builder commit. Pull requests and main pushes run the complete native
