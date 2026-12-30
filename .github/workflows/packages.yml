@@ -15,7 +15,41 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
+  scope:
+    name: Package change scope
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      native: ${{ steps.classify.outputs.native }}
+    steps:
+      - uses: actions/checkout@v7
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 0
+      - name: Classify package inputs
+        id: classify
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          native=true
+          if [[ "$EVENT_NAME" == pull_request ]]; then
+            git diff --name-only --no-renames -z "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/changed-files"
+            mapfile -d '' -t files < "$RUNNER_TEMP/changed-files"
+            # The repository README is not a recipe input; upstream payloads
+            # supply their own README. All other paths retain native checks.
+            if [[ "${#files[@]}" == 1 && "${files[0]}" == README.md ]]; then
+              native=false
+            fi
+          fi
+          echo "native=$native" >> "$GITHUB_OUTPUT"
+
   packages:
+    needs: scope
+    if: needs.scope.outputs.native == 'true'
     permissions:
       contents: write
     uses: vx-org/vx-rez-packages/.github/workflows/runtime-release.yml@b9e5b7b8d25c58a38167299045ba51a72592ada2
